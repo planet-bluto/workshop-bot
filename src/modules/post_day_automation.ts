@@ -1,7 +1,7 @@
 import { DateTime } from "luxon";
 import schedule from "node-schedule"
 import { client } from "./client";
-import { PermissionFlagsBits, TextChannel } from "discord.js";
+import { Events, PermissionFlagsBits, TextChannel } from "discord.js";
 
 const MSG_TEMPLATE = {
   "content": "",
@@ -66,16 +66,19 @@ function firstFridayInfo() {
   return {firstFridayOfMonth, isValid, isFriday}
 }
 
-console.log("firstFridayInfo(): ", firstFridayInfo())
+// console.log("firstFridayInfo(): ", firstFridayInfo())
+// client.on(Events.ClientReady, main)
 
 async function main() {
   console.log("firstFridayInfo(): ", firstFridayInfo())
-  
+
   const {isValid, isFriday} = firstFridayInfo()
 
   if (!isValid) { return }
 
   const postDayChannel = (await client.channels.fetch(process.env.POST_DAY_CHANNEL_ID)) as TextChannel
+
+  print("postDayChannel: ", postDayChannel)
 
   print(`\n\n\nPost Day is ${isFriday ? 'starting!' : 'ending...'}\n\n\n`)
   
@@ -90,5 +93,5 @@ async function main() {
 
   }], `Post Day ${isFriday ? 'Start!' : 'End...'}`)
 
-  await postDayChannel.send(MSG_TEMPLATE)
+  await postDayChannel.send(isFriday ? MSG_TEMPLATE : "# ✨ Post Day has concluded, see you all next month!")
 }
