@@ -50,7 +50,7 @@ function firstWeekdayOfMonth(month: number, weekday: number) {
 
 const rule = new schedule.RecurrenceRule();
 rule.minute = 0;
-rule.hour = 16;
+rule.hour = 17;
 rule.tz = 'Etc/UTC';
 
 schedule.scheduleJob(rule, main);
