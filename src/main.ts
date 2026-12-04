@@ -15,6 +15,7 @@ import "./modules/check_for_streams"
 import "./modules/reply_thread_channels"
 import "./modules/announcement_drafter"
 import "./modules/interactions"
+import "./modules/post_day_automation"
 
 import "./modules/levels/upkeep"
 import "./modules/levels/events"
