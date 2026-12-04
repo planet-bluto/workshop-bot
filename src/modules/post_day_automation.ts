@@ -1,7 +1,7 @@
 import { DateTime } from "luxon";
 import schedule from "node-schedule"
 import { client } from "./client";
-import { Events, PermissionFlagsBits, TextChannel } from "discord.js";
+import { GuildScheduledEventStatus, PermissionFlagsBits, TextChannel } from "discord.js";
 
 const MSG_TEMPLATE = {
   "content": "",
@@ -77,6 +77,9 @@ async function main() {
   if (!isValid) { return }
 
   const postDayChannel = (await client.channels.fetch(process.env.POST_DAY_CHANNEL_ID)) as TextChannel
+  const { guild } = postDayChannel
+
+  const scheduledEvent = await guild.scheduledEvents.fetch(process.env.POST_DAY_EVENT_ID)
 
   print("postDayChannel: ", postDayChannel)
 
@@ -94,4 +97,6 @@ async function main() {
   }], `Post Day ${isFriday ? 'Start!' : 'End...'}`)
 
   await postDayChannel.send(isFriday ? MSG_TEMPLATE : "# ✨ Post Day has concluded, see you all next month!")
+
+  await scheduledEvent.setStatus(isFriday ? GuildScheduledEventStatus.Active : GuildScheduledEventStatus.Completed)
 }
