@@ -67,7 +67,7 @@ function setupStreamListeners() {
                 let members = raw_members.toJSON();
                 let twitchConnections = [];
                 yield members.awaitForEach((pending_member, index) => __awaiter(this, void 0, void 0, function* () {
-                    var member = (pending_member.user == undefined) ? pending_member : pending_member[1];
+                    var member = (pending_member.user == undefined) ? pending_member[1] : pending_member;
                     let profile = yield member.user.getProfile();
                     let theseTwitchConnections = profile.connected_accounts.filter(account => account.type == 'twitch');
                     if (theseTwitchConnections.length > 0) {

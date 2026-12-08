@@ -73,7 +73,7 @@ async function setupStreamListeners(timestamp = Date.now()) {
       let twitchConnections = []
 
       await members.awaitForEach(async (pending_member, index) => {
-        var member = (pending_member.user == undefined) ? pending_member : pending_member[1]
+        var member = (pending_member.user == undefined) ? pending_member[1] : pending_member
         
         let profile = await member.user.getProfile()
         let theseTwitchConnections = profile.connected_accounts.filter(account => account.type == 'twitch')
